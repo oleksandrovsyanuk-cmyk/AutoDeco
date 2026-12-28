@@ -1,0 +1,22 @@
+name: Build Android64
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o AutoDecoAI_stage1.zip
+      - uses: geode-sdk/build-geode-mod@main
+        with:
+          target: Android64
+          combine: true
+  package:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: combine
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoDecoAI
+          path: ${{ steps.combine.outputs.build-output }}
